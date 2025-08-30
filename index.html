@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Developer Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tool {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 4px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tool:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tool h3 {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: #007cba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #005a87;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .favicon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .color-box {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            vertical-align: middle;
+        }
+
+        .sprite-canvas {
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+
+        .image-upload {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .image-upload.dragover {
+            border-color: #007cba;
+            background: #f0f8ff;
+        }
+
+        .uploaded-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .uploaded-image {
+            position: relative;
+            border: 1px solid #ddd;
+        }
+
+        .uploaded-image img {
+            max-width: 100px;
+            max-height: 100px;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            position: relative;
+        }
+        
+        .color-palette-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .color-value {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .icon-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .icon-selector label {
+            border: 2px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .icon-selector input[type="radio"] {
+            display: none;
+        }
+
+        .icon-selector input[type="radio"]:checked + label {
+            border-color: #007cba;
+            background: #f0f8ff;
+        }
+
+        .icon-selector img {
+            width: 48px;
+            height: 48px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-list label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+        }
+
+        .feature-list input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #6c757d;
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .copy-code-btn:hover {
+            background: #5a6268;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Web Developer Tools</h1>
+        <p>Simple, practical tools for web development</p>
+    </div>
+
+    <div class="container">
+        <div class="tools-grid">
+            <div class="tool">
+                <h3>Favicon Generator</h3>
+                <div class="form-group">
+                    <label>Text (1-2 characters):</label>
+                    <input type="text" id="faviconText" maxlength="2" value="A">
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label>Background Color:</label>
+                        <input type="color" id="faviconBg" value="#007cba">
+                    </div>
+                    <div class="form-group">
+                        <label>Text Color:</label>
+                        <input type="color" id="faviconColor" value="#ffffff">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Size:</label>
+                    <select id="faviconSize">
+                        <option value="16">16x16</option>
+                        <option value="32" selected>32x32</option>
+                        <option value="64">64x64</option>
+                        <option value="128">128x128</option>
+                    </select>
+                </div>
+                <button onclick="generateFavicon()">Generate Favicon</button>
+                <div class="result" id="faviconResult" style="display: none;">
+                    <div id="faviconPreview"></div>
+                    <p>Right-click and save the image above, or use this URL:</p>
+                    <textarea id="faviconUrl" readonly rows="3"></textarea>
+                    <div style="margin-top: 10px;">
+                        <p><strong>Shorten URL with:</strong></p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="openShortener('tinyurl')" style="padding: 5px 10px; font-size: 12px;">TinyURL</button>
+                            <button onclick="openShortener('bitly')" style="padding: 5px 10px; font-size: 12px;">Bit.ly</button>
+                            <button onclick="openShortener('isgd')" style="padding: 5px 10px; font-size: 12px;">is.gd</button>
+                            <button onclick="openShortener('tly')" style="padding: 5px 10px; font-size: 12px;">T.ly</button>
+                            <button onclick="copyUrl()" style="padding: 5px 10px; font-size: 12px;">Copy URL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>CSS Sprites Maker</h3>
+                <div class="image-upload" id="spriteUpload">
+                    <p>Drag and drop images here or click to select</p>
+                    <input type="file" id="spriteFiles" multiple accept="image/*" style="display: none;">
+                </div>
+                <div class="uploaded-images" id="uploadedImages"></div>
+                <button onclick="generateSprite()" id="generateSpriteBtn" style="display: none;">Generate Sprite</button>
+                <div class="result" id="spriteResult" style="display: none;">
+                    <h4>Generated Sprite:</h4>
+                    <canvas id="spriteCanvas" class="sprite-canvas"></canvas>
+                    <h4>CSS Code:</h4>
+                    <pre id="spriteCSS"></pre>
+                    <button onclick="downloadSprite()" style="margin-top: 10px;">Download Sprite</button>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>Color Palette Generator</h3>
+                <div class="form-group">
+                    <label>Base Color:</label>
+                    <input type="color" id="baseColor" value="#007cba">
+                </div>
+                <div class="form-group">
+                    <label>Palette Type:</label>
+                    <select id="paletteType">
+                        <option value="monochromatic">Monochromatic</option>
+                        <option value="complementary">Complementary</option>
+                        <option value="triadic">Triadic</option>
+                        <option value="analogous">Analogous</option>
+                    </select>
+                </div>
+                <button onclick="generatePalette()">Generate Palette</button>
+                <div class="result" id="paletteResult" style="display: none;">
+                    <div id="colorPalette" class="color-palette-container"></div>
+                    <textarea id="paletteColors" readonly rows="3"></textarea>
+                    <button onclick="copyPalette()" style="margin-top: 10px;">Copy Colors</button>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>Lorem Ipsum Generator</h3>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label>Type:</label>
+                        <select id="loremType">
+                            <option value="paragraphs">Paragraphs</option>
+                            <option value="words">Words</option>
+                            <option value="sentences">Sentences</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Count:</label>
+                        <input type="number" id="loremCount" value="3" min="1" max="50">
+                    </div>
+                </div>
+                <button onclick="generateLorem()">Generate Text</button>
+                <div class="result" id="loremResult" style="display: none;">
+                    <textarea id="loremText" readonly rows="8"></textarea>
+                    <button onclick="copyLorem()" style="margin-top: 10px;">Copy Text</button>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>🔍 Website Favicon Extractor</h3>
+                <p>Get favicon URLs from any website (like ChatGPT, YouTube, etc.)</p>
+                <div class="form-group">
+                    <label>Website URL:</label>
+                    <input type="url" id="websiteUrl" placeholder="https://example.com" value="https://youtube.com">
+                </div>
+                <div class="form-group">
+                    <label>Favicon Size:</label>
+                    <select id="extractSize">
+                        <option value="16">16x16</option>
+                        <option value="32" selected>32x32</option>
+                        <option value="64">64x64</option>
+                        <option value="128">128x128</option>
+                        <option value="256">256x256</option>
+                    </select>
+                </div>
+                <button onclick="extractFavicon()">Extract Favicon URLs</button>
+                <div class="result" id="extractResult" style="display: none;">
+                    <div id="extractedFavicons"></div>
+                    <div style="margin-top: 15px;">
+                        <h4>All Favicon URLs:</h4>
+                        <textarea id="faviconUrls" readonly rows="4"></textarea>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <p><strong>Shorten URLs with:</strong></p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="openShortenerForExtracted('tinyurl')" style="padding: 5px 10px; font-size: 12px;">TinyURL</button>
+                            <button onclick="openShortenerForExtracted('bitly')" style="padding: 5px 10px; font-size: 12px;">Bit.ly</button>
+                            <button onclick="openShortenerForExtracted('isgd')" style="padding: 5px 10px; font-size: 12px;">is.gd</button>
+                            <button onclick="openShortenerForExtracted('tly')" style="padding: 5px 10px; font-size: 12px;">T.ly</button>
+                            <button onclick="copyExtractedUrl()" style="padding: 5px 10px; font-size: 12px;">Copy URLs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>CSS Minifier</h3>
+                <div class="form-group">
+                    <label>CSS Code:</label>
+                    <textarea id="cssInput" placeholder="Enter your CSS code here..." rows="8">.example {
+  color: blue;
+  font-size: 16px;
+}</textarea>
+                </div>
+                <button onclick="minifyCSS()">Minify CSS</button>
+                <div class="result" id="cssResult" style="display: none;">
+                    <h4>Minified CSS:</h4>
+                    <textarea id="cssOutput" readonly rows="8"></textarea>
+                    <p id="cssStats"></p>
+                    <button onclick="copyCSS()" style="margin-top: 10px;">Copy CSS</button>
+                </div>
+            </div>
+
+            <div class="tool">
+                <h3>Base64 Encoder/Decoder</h3>
+                <div class="form-group">
+                    <label>Input Text:</label>
+                    <textarea id="base64Input" placeholder="Enter text to encode/decode..." rows="4">Hello World!</textarea>
+                </div>
+                <div class="form-group">
+                    <label>File Upload (for encoding):</label>
+                    <input type="file" id="base64FileInput">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <button onclick="encodeBase64()">Encode Text</button>
+                    <button onclick="encodeFile()">Encode File</button>
+                    <button onclick="decodeBase64()">Decode</button>
+                </div>
+                <div class="result" id="base64Result" style="display: none;">
+                    <h4>Result:</h4>
+                    <textarea id="base64Output" readonly rows="4"></textarea>
+                    <div id="base64Link" style="display: none; margin-top: 10px;">
+                        <h4>Data URL:</h4>
+                        <textarea id="base64DataUrl" readonly rows="2"></textarea>
+                        <p><small>This data URL can be used directly in HTML or CSS</small></p>
+                    </div>
+                    <div id="base64FileInfo" style="display: none; margin-top: 10px;">
+                        <p id="base64FileDetails"></p>
+                    </div>
+                    <button onclick="copyBase64()" style="margin-top: 10px;">Copy Result</button>
+                </div>
+            </div>
+            
+            <div class="tool">
+                <h3>♿ Accessibility Menu Maker</h3>
+                <div class="form-group">
+                    <label>Choose Icon:</label>
+                    <div class="icon-selector">
+                        <input type="radio" id="accessIcon1" name="accessIcon" value="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/International_Symbol_of_Access.svg/64px-International_Symbol_of_Access.svg.png?20090929152353" checked>
+                        <label for="accessIcon1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/International_Symbol_of_Access.svg/64px-International_Symbol_of_Access.svg.png?20090929152353" alt="Accessibility Icon 1">
+                        </label>
+                        <input type="radio" id="accessIcon2" name="accessIcon" value="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Disability_wheelchair_user_accessibility_sign_01.svg/64px-Disability_wheelchair_user_accessibility_sign_01.svg.png?20220806150724">
+                        <label for="accessIcon2">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Disability_wheelchair_user_accessibility_sign_01.svg/64px-Disability_wheelchair_user_accessibility_sign_01.svg.png?20220806150724" alt="Accessibility Icon 2">
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Select Features:</label>
+                    <div class="feature-list">
+                        <label><input type="checkbox" id="featFontSize" checked>Font Size Control</label>
+                        <label><input type="checkbox" id="featHighContrast" checked>High Contrast</label>
+                        <label><input type="checkbox" id="featGrayscale" checked>Grayscale</label>
+                        <label><input type="checkbox" id="featUnderlineLinks">Underline Links</label>
+                        <label><input type="checkbox" id="featReadableFont">Readable Font</label>
+                        <label><input type="checkbox" id="featReset" checked>Reset Button</label>
+                    </div>
+                </div>
+                <button onclick="generateAccessibilityMenu()">Generate Menu Code</button>
+                <div class="result" id="accessMenuResult" style="display: none;">
+                    <h4>HTML Code:</h4>
+                    <p><small>Place this code right before your closing `&lt;/body&gt;` tag.</small></p>
+                    <pre><code id="accessMenuHtml"></code><button class="copy-code-btn" onclick="copyCode('accessMenuHtml')">Copy</button></pre>
+                    <h4>CSS Code:</h4>
+                     <p><small>Add this to your stylesheet.</small></p>
+                    <pre><code id="accessMenuCss"></code><button class="copy-code-btn" onclick="copyCode('accessMenuCss')">Copy</button></pre>
+                    <h4>JavaScript Code:</h4>
+                     <p><small>Add this in a `&lt;script&gt;` tag before your closing `&lt;/body&gt;` tag.</small></p>
+                    <pre><code id="accessMenuJs"></code><button class="copy-code-btn" onclick="copyCode('accessMenuJs')">Copy</button></pre>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="copy-notification" id="copyNotification">Copied to clipboard!</div>
+
+    <script>
+        let uploadedFiles = [];
+        const loremWords = ["lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do", "eiusmod", "tempor", "incididunt", "ut", "labore", "et", "dolore", "magna", "aliqua", "enim", "ad", "minim", "veniam", "quis", "nostrud", "exercitation", "ullamco", "laboris", "nisi", "aliquip", "ex", "ea", "commodo", "consequat", "duis", "aute", "irure", "in", "reprehenderit", "voluptate", "velit", "esse", "cillum", "fugiat", "nulla", "pariatur", "excepteur", "sint", "occaecat", "cupidatat", "non", "proident", "sunt", "culpa", "qui", "officia", "deserunt", "mollit", "anim", "id", "est", "laborum"];
+        const loremSentences = [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
+            "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia."
+        ];
+        const loremParagraphs = [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
+        ];
+
+        // Utility functions
+        function showNotification(message) {
+            const notification = document.getElementById('copyNotification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+        }
+
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            try {
+                navigator.clipboard.writeText(codeElement.textContent);
+                showNotification('Code copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please copy manually.');
+            }
+        }
+
+        // Favicon Generator
+        function generateFavicon() {
+            const text = document.getElementById('faviconText').value || 'A';
+            const bg = document.getElementById('faviconBg').value.replace('#', '');
+            const color = document.getElementById('faviconColor').value.replace('#', '');
+            const size = document.getElementById('faviconSize').value;
+            
+            const url = `https://ui-avatars.com/api/?name=${encodeURIComponent(text)}&size=${size}&background=${bg}&color=${color}&format=png`;
+            
+            document.getElementById('faviconPreview').innerHTML = `
+                <div class="favicon-preview">
+                    <img src="${url}" alt="Favicon Preview" style="width: ${size}px; height: ${size}px;">
+                    <br>${size}x${size}
+                </div>
+            `;
+            document.getElementById('faviconUrl').value = url;
+            document.getElementById('faviconResult').style.display = 'block';
+        }
+
+        function openShortener(service) {
+            const url = document.getElementById('faviconUrl').value;
+            let shortenerUrl;
+            
+            switch(service) {
+                case 'tinyurl':
+                    shortenerUrl = `https://tinyurl.com/create.php?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'bitly':
+                    shortenerUrl = `https://bitly.com/shorten/?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'isgd':
+                    shortenerUrl = `https://is.gd/create.php?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'tly':
+                    shortenerUrl = `https://t.ly/create?url=${encodeURIComponent(url)}`;
+                    break;
+            }
+            
+            window.open(shortenerUrl, '_blank');
+        }
+
+        function copyUrl() {
+            const urlField = document.getElementById('faviconUrl');
+            urlField.select();
+            urlField.setSelectionRange(0, 99999);
+            
+            try {
+                navigator.clipboard.writeText(urlField.value);
+                showNotification('URL copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the URL and copy manually.');
+            }
+        }
+
+        // Website Favicon Extractor
+        function extractFavicon() {
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const size = document.getElementById('extractSize').value;
+            
+            if (!websiteUrl) {
+                alert('Please enter a website URL');
+                return;
+            }
+            
+            let cleanUrl = websiteUrl;
+            if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
+                cleanUrl = 'https://' + cleanUrl;
+            }
+            
+            let domain = cleanUrl.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+            
+            const gstaticUrl1 = `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(cleanUrl)}&size=${size}`;
+            const gstaticUrl2 = `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(cleanUrl)}&size=${size}`;
+            const gstaticUrl3 = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(cleanUrl)}&size=${size}`;
+            const googleFaviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
+            const iconHorseUrl = `https://icon.horse/icon/${domain}`;
+            const directFaviconUrl = `https://${domain}/favicon.ico`;
+            
+            document.getElementById('extractedFavicons').innerHTML = `
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 4px;">
+                    <p><strong>URL:</strong> ${cleanUrl}</p>
+                    <p><strong>Domain:</strong> ${domain}</p>
+                    <p><strong>Size:</strong> ${size}x${size} pixels</p>
+                    <div style="margin-top: 15px;">
+                        <h4>🔥 Google Static Content URLs (Most Reliable):</h4>
+                        <div style="margin: 10px 0;"><strong>t1.gstatic.com:</strong><br><a href="${gstaticUrl1}" target="_blank" style="color: #007cba; word-break: break-all;">${gstaticUrl1}</a></div>
+                        <div style="margin: 10px 0;"><strong>t2.gstatic.com:</strong><br><a href="${gstaticUrl2}" target="_blank" style="color: #007cba; word-break: break-all;">${gstaticUrl2}</a></div>
+                        <div style="margin: 10px 0;"><strong>t3.gstatic.com:</strong><br><a href="${gstaticUrl3}" target="_blank" style="color: #007cba; word-break: break-all;">${gstaticUrl3}</a></div>
+                        <h4 style="margin-top: 20px;">🔧 Alternative Sources:</h4>
+                        <div style="margin: 10px 0;"><strong>Google S2 API:</strong><br><a href="${googleFaviconUrl}" target="_blank" style="color: #007cba; word-break: break-all;">${googleFaviconUrl}</a></div>
+                        <div style="margin: 10px 0;"><strong>Icon.Horse:</strong><br><a href="${iconHorseUrl}" target="_blank" style="color: #007cba; word-break: break-all;">${iconHorseUrl}</a></div>
+                        <div style="margin: 10px 0;"><strong>Direct Favicon:</strong><br><a href="${directFaviconUrl}" target="_blank" style="color: #007cba; word-break: break-all;">${directFaviconUrl}</a></div>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: #e8f5e8; border-radius: 4px;"><small><strong>✅ Recommended:</strong> Use the gstatic.com URLs - they're used by Google services, ChatGPT, Discord, and most major applications. They provide the best fallback and caching.</small></div>
+                </div>`;
+            
+            const urlsList = [`Primary (t1.gstatic): ${gstaticUrl1}`, `Secondary (t2.gstatic): ${gstaticUrl2}`, `Tertiary (t3.gstatic): ${gstaticUrl3}`, `Google S2 API: ${googleFaviconUrl}`, `Icon.Horse: ${iconHorseUrl}`, `Direct: ${directFaviconUrl}`].join('\n');
+            document.getElementById('faviconUrls').value = urlsList;
+            document.getElementById('extractResult').style.display = 'block';
+        }
+
+        function openShortenerForExtracted(service) {
+            const urls = document.getElementById('faviconUrls').value;
+            const primaryUrl = urls.split('\n')[0].split(': ')[1];
+            let shortenerUrl;
+            switch(service) {
+                case 'tinyurl': shortenerUrl = `https://tinyurl.com/create.php?url=${encodeURIComponent(primaryUrl)}`; break;
+                case 'bitly': shortenerUrl = `https://bitly.com/shorten/?url=${encodeURIComponent(primaryUrl)}`; break;
+                case 'isgd': shortenerUrl = `https://is.gd/create.php?url=${encodeURIComponent(primaryUrl)}`; break;
+                case 'tly': shortenerUrl = `https://t.ly/create?url=${encodeURIComponent(primaryUrl)}`; break;
+            }
+            window.open(shortenerUrl, '_blank');
+        }
+
+        function copyExtractedUrl() {
+            const urlField = document.getElementById('faviconUrls');
+            urlField.select();
+            urlField.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(urlField.value);
+                showNotification('URLs copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the URLs and copy manually.');
+            }
+        }
+
+        // CSS Sprites Setup
+        document.getElementById('spriteUpload').onclick = () => document.getElementById('spriteFiles').click();
+        document.getElementById('spriteUpload').ondragover = (e) => { e.preventDefault(); e.target.classList.add('dragover'); };
+        document.getElementById('spriteUpload').ondragleave = (e) => { e.target.classList.remove('dragover'); };
+        document.getElementById('spriteUpload').ondrop = (e) => { e.preventDefault(); e.target.classList.remove('dragover'); handleFiles(e.dataTransfer.files); };
+        document.getElementById('spriteFiles').onchange = (e) => { handleFiles(e.target.files); };
+
+        function handleFiles(files) {
+            for (let file of files) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        uploadedFiles.push({ name: file.name, src: e.target.result });
+                        updateUploadedImages();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        function updateUploadedImages() {
+            const container = document.getElementById('uploadedImages');
+            container.innerHTML = uploadedFiles.map((file, index) => `
+                <div class="uploaded-image">
+                    <img src="${file.src}" alt="${file.name}">
+                    <button class="remove-image" onclick="removeImage(${index})">×</button>
+                </div>`).join('');
+            document.getElementById('generateSpriteBtn').style.display = uploadedFiles.length > 0 ? 'block' : 'none';
+        }
+
+        function removeImage(index) {
+            uploadedFiles.splice(index, 1);
+            updateUploadedImages();
+        }
+
+        function generateSprite() {
+            const canvas = document.getElementById('spriteCanvas');
+            const ctx = canvas.getContext('2d');
+            let totalWidth = 0, maxHeight = 0;
+            const images = [];
+            Promise.all(uploadedFiles.map(file => new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    totalWidth += img.width;
+                    maxHeight = Math.max(maxHeight, img.height);
+                    images.push({ name: file.name, img: img });
+                    resolve();
+                };
+                img.src = file.src;
+            }))).then(() => {
+                canvas.width = totalWidth;
+                canvas.height = maxHeight;
+                let x = 0;
+                let css = '.sprite {\n  background-image: url("sprite.png");\n  background-repeat: no-repeat;\n}\n\n';
+                images.forEach(({ name, img }) => {
+                    ctx.drawImage(img, x, 0);
+                    const className = name.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9]/g, '-');
+                    css += `.sprite-${className} {\n  background-position: -${x}px 0;\n  width: ${img.width}px;\n  height: ${img.height}px;\n}\n\n`;
+                    x += img.width;
+                });
+                document.getElementById('spriteCSS').textContent = css;
+                document.getElementById('spriteResult').style.display = 'block';
+            });
+        }
+
+        function downloadSprite() {
+            const canvas = document.getElementById('spriteCanvas');
+            const link = document.createElement('a');
+            link.download = 'sprite.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Color Palette Generator
+        function hexToHsl(hex) {
+            hex = hex.replace('#', '');
+            let r = parseInt(hex.length === 3 ? hex[0] + hex[0] : hex.substring(0, 2), 16) / 255;
+            let g = parseInt(hex.length === 3 ? hex[1] + hex[1] : hex.substring(2, 4), 16) / 255;
+            let b = parseInt(hex.length === 3 ? hex[2] + hex[2] : hex.substring(4, 6), 16) / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if (max === min) { h = s = 0; } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
+
+        function hslToHex(h, s, l) {
+            h /= 360; s /= 100; l /= 100;
+            let r, g, b;
+            if (s === 0) { r = g = b = l; } else {
+                const hue2rgb = (p, q, t) => {
+                    if (t < 0) t += 1; if (t > 1) t -= 1;
+                    if (t < 1 / 6) return p + (q - p) * 6 * t;
+                    if (t < 1 / 2) return q;
+                    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+                    return p;
+                };
+                const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                const p = 2 * l - q;
+                r = hue2rgb(p, q, h + 1 / 3);
+                g = hue2rgb(p, q, h);
+                b = hue2rgb(p, q, h - 1 / 3);
+            }
+            const toHex = x => { const hex = Math.round(x * 255).toString(16); return hex.length === 1 ? '0' + hex : hex; };
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+        }
+
+        function generatePalette() {
+            const baseColor = document.getElementById('baseColor').value;
+            const type = document.getElementById('paletteType').value;
+            const colors = generateColorPalette(baseColor, type);
+            document.getElementById('colorPalette').innerHTML = colors.map(color => `<div class="color-item"><div class="color-box" style="background: ${color}" title="${color}"></div><div class="color-value">${color}</div></div>`).join('');
+            document.getElementById('paletteColors').value = colors.join('\n');
+            document.getElementById('paletteResult').style.display = 'block';
+        }
+
+        function generateColorPalette(baseColor, type) {
+            const hsl = hexToHsl(baseColor);
+            const colors = [baseColor];
+            switch (type) {
+                case 'monochromatic':
+                    for (let i = 1; i <= 4; i++) { colors.push(hslToHex(hsl.h, hsl.s, Math.min(100, hsl.l + 10 * i))); colors.unshift(hslToHex(hsl.h, hsl.s, Math.max(0, hsl.l - 10 * i))); }
+                    break;
+                case 'complementary': colors.push(hslToHex((hsl.h + 180) % 360, hsl.s, hsl.l)); break;
+                case 'triadic': colors.push(hslToHex((hsl.h + 120) % 360, hsl.s, hsl.l)); colors.push(hslToHex((hsl.h + 240) % 360, hsl.s, hsl.l)); break;
+                case 'analogous': colors.push(hslToHex((hsl.h + 30) % 360, hsl.s, hsl.l)); colors.push(hslToHex((hsl.h - 30 + 360) % 360, hsl.s, hsl.l)); break;
+            }
+            return colors;
+        }
+
+        function copyPalette() {
+            const paletteField = document.getElementById('paletteColors');
+            paletteField.select();
+            paletteField.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(paletteField.value);
+                showNotification('Colors copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the colors and copy manually.');
+            }
+        }
+
+        // Lorem Ipsum Generator
+        function generateLorem() {
+            const type = document.getElementById('loremType').value;
+            const count = parseInt(document.getElementById('loremCount').value);
+            let text = '';
+            switch (type) {
+                case 'words': text = generateWords(count); break;
+                case 'sentences': text = generateSentences(count); break;
+                case 'paragraphs': text = generateParagraphs(count); break;
+            }
+            document.getElementById('loremText').value = text;
+            document.getElementById('loremResult').style.display = 'block';
+        }
+
+        function generateWords(count) {
+            let result = [];
+            for (let i = 0; i < count; i++) { result.push(loremWords[Math.floor(Math.random() * loremWords.length)]); }
+            return result.join(' ');
+        }
+
+        function generateSentences(count) {
+            let result = [];
+            for (let i = 0; i < count; i++) { result.push(loremSentences[Math.floor(Math.random() * loremSentences.length)]); }
+            return result.join(' ');
+        }
+
+        function generateParagraphs(count) {
+            let result = [];
+            for (let i = 0; i < count; i++) { result.push(loremParagraphs[Math.floor(Math.random() * loremParagraphs.length)]); }
+            return result.join('\n\n');
+        }
+
+        function copyLorem() {
+            const loremField = document.getElementById('loremText');
+            loremField.select();
+            loremField.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(loremField.value);
+                showNotification('Text copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the text and copy manually.');
+            }
+        }
+
+        // CSS Minifier
+        function minifyCSS() {
+            const css = document.getElementById('cssInput').value;
+            let minified = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*{\s*/g, '{').replace(/\s*}\s*/g, '}').replace(/\s*;\s*/g, ';').replace(/\s*:\s*/g, ':').replace(/;}/g, '}').trim();
+            const originalSize = new Blob([css]).size;
+            const minifiedSize = new Blob([minified]).size;
+            const savings = originalSize - minifiedSize;
+            const percentage = Math.round((savings / originalSize) * 100);
+            document.getElementById('cssOutput').value = minified;
+            document.getElementById('cssStats').textContent = `Original: ${originalSize} bytes, Minified: ${minifiedSize} bytes, Saved: ${savings} bytes (${percentage}%)`;
+            document.getElementById('cssResult').style.display = 'block';
+        }
+
+        function copyCSS() {
+            const cssField = document.getElementById('cssOutput');
+            cssField.select();
+            cssField.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(cssField.value);
+                showNotification('CSS copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the CSS and copy manually.');
+            }
+        }
+
+        // Base64 Encoder/Decoder
+        function encodeBase64() {
+            const text = document.getElementById('base64Input').value;
+            const encoded = btoa(unescape(encodeURIComponent(text)));
+            document.getElementById('base64Output').value = encoded;
+            document.getElementById('base64Link').style.display = 'none';
+            document.getElementById('base64FileInfo').style.display = 'none';
+            document.getElementById('base64Result').style.display = 'block';
+        }
+
+        function decodeBase64() {
+            const text = document.getElementById('base64Input').value;
+            try {
+                const decoded = decodeURIComponent(escape(atob(text)));
+                document.getElementById('base64Output').value = decoded;
+                document.getElementById('base64Link').style.display = 'none';
+                document.getElementById('base64FileInfo').style.display = 'none';
+                document.getElementById('base64Result').style.display = 'block';
+            } catch (e) {
+                alert('Invalid Base64 string. Please check your input.');
+            }
+        }
+
+        function encodeFile() {
+            const fileInput = document.getElementById('base64FileInput');
+            if (fileInput.files.length === 0) { alert('Please select a file first'); return; }
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result.split(',')[1];
+                const dataUrl = e.target.result;
+                document.getElementById('base64Output').value = base64;
+                document.getElementById('base64DataUrl').value = dataUrl;
+                document.getElementById('base64FileDetails').textContent = `File: ${file.name}, Type: ${file.type}, Size: ${file.size} bytes`;
+                document.getElementById('base64Link').style.display = 'block';
+                document.getElementById('base64FileInfo').style.display = 'block';
+                document.getElementById('base64Result').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function copyBase64() {
+            const base64Field = document.getElementById('base64Output');
+            base64Field.select();
+            base64Field.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(base64Field.value);
+                showNotification('Base64 copied to clipboard!');
+            } catch (err) {
+                alert('Copy failed. Please select the Base64 and copy manually.');
+            }
+        }
+
+        // Accessibility Menu Maker
+        function generateAccessibilityMenu() {
+            const selectedIcon = document.querySelector('input[name="accessIcon"]:checked').value;
+            const features = {
+                fontSize: document.getElementById('featFontSize').checked,
+                highContrast: document.getElementById('featHighContrast').checked,
+                grayscale: document.getElementById('featGrayscale').checked,
+                underlineLinks: document.getElementById('featUnderlineLinks').checked,
+                readableFont: document.getElementById('featReadableFont').checked,
+                reset: document.getElementById('featReset').checked,
+            };
+
+            let html = `<div id="accessibility-widget">
+  <button id="access-trigger-btn" aria-label="Open Accessibility Menu">
+    <img src="${selectedIcon}" alt="Accessibility Icon">
+  </button>
+  <div id="access-menu" class="hidden" role="dialog" aria-labelledby="access-menu-title">
+    <h3 id="access-menu-title">Accessibility Menu</h3>`;
+            if (features.fontSize) html += `
+    <button id="access-increase-font">Increase Font Size</button>
+    <button id="access-decrease-font">Decrease Font Size</button>`;
+            if (features.highContrast) html += `
+    <button id="access-contrast">Toggle High Contrast</button>`;
+            if (features.grayscale) html += `
+    <button id="access-grayscale">Toggle Grayscale</button>`;
+            if (features.underlineLinks) html += `
+    <button id="access-underline">Underline Links</button>`;
+            if (features.readableFont) html += `
+    <button id="access-font">Readable Font</button>`;
+            if (features.reset) html += `
+    <button id="access-reset">Reset Settings</button>`;
+            html += `
+  </div>
+</div>`;
+
+            let css = `/* Accessibility Widget CSS */
+#accessibility-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+#access-trigger-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#access-trigger-btn img {
+  width: 40px;
+  height: 40px;
+}
+#access-menu {
+  position: absolute;
+  bottom: 70px; /* Position above the button */
+  left: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 250px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#access-menu.hidden {
+  display: none;
+}
+#access-menu h3 {
+  margin: 0 0 10px 0;
+  text-align: center;
+  font-size: 16px;
+}
+#access-menu button {
+  width: 100%;
+  text-align: left;
+  background: #f0f0f0;
+  color: #333;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+#access-menu button:hover {
+  background: #e0e0e0;
+}
+`;
+            if (features.highContrast) css += `
+/* High Contrast Mode */
+body.access-high-contrast {
+  filter: contrast(1.75);
+}
+`;
+            if (features.grayscale) css += `
+/* Grayscale Mode */
+body.access-grayscale {
+  filter: grayscale(100%);
+}
+`;
+            if (features.underlineLinks) css += `
+/* Underline Links */
+body.access-underline-links a {
+  text-decoration: underline !important;
+}
+`;
+            if (features.readableFont) css += `
+/* Readable Font */
+body.access-readable-font {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+}
+body.access-readable-font * {
+  font-family: inherit !important;
+}
+`;
+
+            let js = `// Accessibility Widget JavaScript
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+  const trigger = document.getElementById('access-trigger-btn');
+  const menu = document.getElementById('access-menu');
+  let fontSize = 100; // Base font size in percent
+
+  // Toggle menu visibility
+  trigger.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+    const isHidden = menu.classList.contains('hidden');
+    trigger.setAttribute('aria-expanded', !isHidden);
+  });
+`;
+            if (features.fontSize) js += `
+  // Font Size Controls
+  const increaseFontBtn = document.getElementById('access-increase-font');
+  const decreaseFontBtn = document.getElementById('access-decrease-font');
+  
+  function updateFontSize() {
+    body.style.fontSize = fontSize + '%';
+  }
+
+  increaseFontBtn.addEventListener('click', () => {
+    if (fontSize < 150) { // Max size
+      fontSize += 10;
+      updateFontSize();
+    }
+  });
+
+  decreaseFontBtn.addEventListener('click', () => {
+    if (fontSize > 70) { // Min size
+      fontSize -= 10;
+      updateFontSize();
+    }
+  });
+`;
+            if (features.highContrast) js += `
+  // High Contrast
+  const contrastBtn = document.getElementById('access-contrast');
+  contrastBtn.addEventListener('click', () => {
+    body.classList.toggle('access-high-contrast');
+  });
+`;
+            if (features.grayscale) js += `
+  // Grayscale
+  const grayscaleBtn = document.getElementById('access-grayscale');
+  grayscaleBtn.addEventListener('click', () => {
+    body.classList.toggle('access-grayscale');
+  });
+`;
+            if (features.underlineLinks) js += `
+  // Underline Links
+  const underlineBtn = document.getElementById('access-underline');
+  underlineBtn.addEventListener('click', () => {
+    body.classList.toggle('access-underline-links');
+  });
+`;
+            if (features.readableFont) js += `
+  // Readable Font
+  const fontBtn = document.getElementById('access-font');
+  fontBtn.addEventListener('click', () => {
+    body.classList.toggle('access-readable-font');
+  });
+`;
+            if (features.reset) js += `
+  // Reset All Settings
+  const resetBtn = document.getElementById('access-reset');
+  resetBtn.addEventListener('click', () => {
+    body.classList.remove(
+      'access-high-contrast', 
+      'access-grayscale', 
+      'access-underline-links',
+      'access-readable-font'
+    );
+    fontSize = 100;
+    updateFontSize();
+  });
+`;
+            js += `
+});`;
+
+
+            document.getElementById('accessMenuHtml').textContent = html;
+            document.getElementById('accessMenuCss').textContent = css;
+            document.getElementById('accessMenuJs').textContent = js;
+            document.getElementById('accessMenuResult').style.display = 'block';
+        }
+
+
+        // Initialize with some examples
+        window.onload = function() {
+            generateFavicon();
+            generatePalette();
+        };
+    </script>
+</body>
+</html>
